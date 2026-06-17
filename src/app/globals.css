@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f4f6fb;
+  --foreground: #0f172a;
+  --accent: #6366f1;
+  --accent-dark: #4f46e5;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.mesh-bg {
+  background-color: #f4f6fb;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.1) 0, transparent 45%),
+    radial-gradient(at 50% 100%, rgba(59, 130, 246, 0.08) 0, transparent 50%);
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-2xl border border-white/60 bg-white/80 p-6 shadow-lg shadow-slate-200/40 backdrop-blur-sm transition hover:shadow-xl hover:shadow-indigo-100/50;
+  }
+
+  .card-glow {
+    @apply card relative overflow-hidden;
+  }
+
+  .card-glow::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-indigo-500/5 via-transparent to-violet-500/5;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-500/25 transition hover:from-indigo-500 hover:to-violet-500 hover:shadow-lg hover:shadow-indigo-500/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white/90 px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50/50 hover:text-indigo-700;
+  }
+
+  .input-modern {
+    @apply rounded-xl border border-slate-200 bg-white/90 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-200;
+  }
+
+  .nav-pill {
+    @apply rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-indigo-50 hover:text-indigo-700;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl;
+  }
+
+  .section-subtitle {
+    @apply mt-2 text-base text-slate-600;
+  }
+
+  .badge {
+    @apply inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700;
+  }
+
+  .assistant-box {
+    @apply w-full sm:w-[280px];
+  }
+
+  .assistant-box-inner {
+    @apply rounded-2xl border border-indigo-100 bg-gradient-to-br from-white via-indigo-50/30 to-violet-50/40 p-3 shadow-md shadow-indigo-100/60;
+  }
+
+  .assistant-dropdown {
+    @apply absolute left-0 top-[calc(100%+8px)] z-50 w-[min(100vw-2rem,360px)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-300/40;
+  }
+
+  .assistant-pulse {
+    animation: pulse-glow 2.5s ease-in-out infinite;
+  }
+
+  .chat-panel {
+    @apply flex flex-col bg-slate-50/50;
+  }
+
+  .chat-panel-compact .chat-messages {
+    @apply max-h-56;
+  }
+
+  .chat-messages {
+    @apply max-h-[28rem] space-y-3 overflow-y-auto px-4 py-4;
+  }
+
+  .chat-row {
+    @apply flex items-end gap-2;
+  }
+
+  .chat-row-user {
+    @apply justify-end;
+  }
+
+  .chat-row-assistant {
+    @apply justify-start;
+  }
+
+  .chat-avatar {
+    @apply mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-[10px] font-bold text-white;
+  }
+
+  .chat-bubble {
+    @apply max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm;
+  }
+
+  .chat-bubble-user {
+    @apply rounded-br-md bg-gradient-to-r from-indigo-600 to-violet-600 text-white;
+  }
+
+  .chat-bubble-assistant {
+    @apply rounded-bl-md border border-slate-200 bg-white text-slate-800;
+  }
+
+  .chat-product-tag {
+    @apply mt-2 inline-flex rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700;
+  }
+
+  .chat-typing {
+    @apply text-slate-500;
+  }
+
+  .chat-error {
+    @apply px-4 pb-2 text-xs text-rose-600;
+  }
+
+  .chat-input-row {
+    @apply flex gap-2 border-t border-slate-200 bg-white p-3;
+  }
+
+  .chat-input {
+    @apply input-modern min-w-0 flex-1 px-3 py-2.5 text-sm;
+  }
+
+  .chat-send-btn {
+    @apply btn-primary px-4 py-2.5 text-sm;
+  }
+
+  .hero-chat-box {
+    @apply overflow-hidden rounded-3xl border border-white/80 bg-white/90 shadow-2xl shadow-indigo-200/50 backdrop-blur-md;
+    transform: perspective(1000px) rotateY(-2deg);
+    box-shadow:
+      0 25px 50px -12px rgba(99, 102, 241, 0.25),
+      0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+  }
+
+  .hero-chat-header {
+    @apply flex items-center justify-between border-b border-slate-100 bg-gradient-to-r from-indigo-50/80 to-violet-50/80 px-4 py-3;
+  }
+
+  .hero-chat-avatar {
+    @apply flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-xs font-bold text-white shadow-lg shadow-indigo-500/30;
+  }
+
+  .hero-chat-box .chat-messages {
+    @apply max-h-72;
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(99, 102, 241, 0);
+  }
+}
